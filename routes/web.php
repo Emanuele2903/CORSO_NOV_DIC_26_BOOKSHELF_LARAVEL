@@ -5,12 +5,13 @@ use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\BookController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn () => redirect()->route('books.index'));
+Route::get('/', fn() => redirect()->route('books.index'));
 
 // Pagine pubbliche
 Route::get('/books', [BookController::class, 'index'])
     ->name('books.index')
-    ->middleware('tempo');                   // il middleware di prova (bootstrap/app.php)
+    // ->middleware('tempo')
+;                   // il middleware di prova (bootstrap/app.php)
 Route::get('/authors', [AuthorController::class, 'index'])->name('authors.index');
 Route::get('/authors/{author}', [AuthorController::class, 'show'])->name('authors.show');
 
@@ -27,7 +28,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Le 5 rotte del resource che modificano dati: create, store, edit, update, destroy
-    Route::resource('books', BookController::class)->except(['index', 'show']);
+    Route::resource('books', BookController::class)->except(['index', 'show'])->middlewareFor(['create', 'store'], 'block.night');;
 });
 
 // Dichiarata DOPO books/create, altrimenti "create" verrebbe letto come {book}

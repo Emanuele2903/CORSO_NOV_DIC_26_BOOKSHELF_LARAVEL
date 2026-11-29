@@ -39,6 +39,10 @@ class BookRequest extends FormRequest
             'title.required'      => 'Il titolo è obbligatorio.',
             'isbn.unique'         => 'ISBN già presente.',
             'author_ids.required' => 'Scegli almeno un autore.',
+            'year.integer' => 'Inserisci un valore numerico.',
+            'year.min' => 'Non sono ammessi libri precedenti al 1450.',
+            'year.max' => 'Non sono ammessi libri scritti nel futuro.',
+
         ];
     }
 }
