@@ -34,6 +34,20 @@
     <nav>
         <a href="{{ route('books.index') }}">Libri</a>
         <a href="{{ route('authors.index') }}">Autori</a>
+
+        {{-- @auth / @guest: il contenuto compare solo se l'utente e' (o non e') loggato --}}
+        @auth
+            <a href="{{ route('books.create') }}">Nuovo libro</a>
+            <span>{{ auth()->user()->name }}</span>
+            <form method="POST" action="{{ route('logout') }}" class="inline">
+                @csrf
+                <button type="submit">Esci</button>
+            </form>
+        @endauth
+        @guest
+            <a href="{{ route('login') }}">Accedi</a>
+            <a href="{{ route('register') }}">Registrati</a>
+        @endguest
     </nav>
 </header>
 
